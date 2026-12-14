@@ -1,0 +1,60 @@
+# Local genomic inputs, outputs, caches, and downloaded reference databases
+/input/
+/results/
+/data/
+
+# Genomic & personal data extensions (defense-in-depth)
+*.gvcf
+*.gvcf.gz
+*.g.vcf
+*.g.vcf.gz
+*.vcf
+*.vcf.gz
+*.vcf.bgz
+*.bcf
+*.tbi
+*.csi
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.bai
+*.cram
+*.crai
+*.sam
+*.fna
+*.fa
+*.fasta
+*.fai
+*.sqlite
+*.db
+
+# Sensitive per-run reports & keys
+*.local.md
+*digest_key*
+*_match_*.txt
+*_match_*.csv
+*_template_*.csv
+*.share.txt
+
+# Compiled C helpers, readstage env & temporary files
+carrier/paralogs/kcount
+carrier/readstage/bait
+build_tools/stage3/xinfo
+.readstage-env/
+.mamba/
+*.kset
+*.o
+*.tmp
+*.part
+*.log
+*.zip
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.venv*/
+venv*/
+.pytest_cache/
+.DS_Store

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "carryscan"
+version = "0.1.0"
+description = "Local-first 30x WGS carrier screening pipeline across ~5,100 disease genes"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+carryscan = "carrier.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["carrier*"]
+
+[tool.setuptools.package-data]
+"carrier.paralogs" = ["kcount.c", "cn_kmers.json.gz", "cyp_v281l.json"]
+"carrier.readstage" = ["bait.c", "data/*"]

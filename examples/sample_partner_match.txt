@@ -1,0 +1,85 @@
+PARTNER / DONOR MATCH — test
+================================================================================================
+run: run    proband sex: XY    partner file: partner_test.csv    priors: proband=max, partner=nfe
+offspring modeled: XY offspring only
+
+SUMMARY
+  recessive conditions (combined): 1 in 3 per child
+  X-linked conditions (combined):  50% per child
+  proband findings untested in partner: 5
+  partner carrier/VUS genes:            2
+  not computable yet (structural alleles; assay or lab residual risk needed): HBA1, HBA2
+
+PRIORITY SCREENING GAPS — proband has a finding and partner was not tested
+------------------------------------------------------------------------------------------------
+  GJB2       nonsyndromic genetic hearing loss
+      proband: c.35del (p.Gly12fs): ClinVar Pathogenic; call confidence x0.7, carrier p=0.69
+      partner: not tested; population prior 1 in 33  ->  child risk 1 in 192
+  COL4A3     autosomal recessive Alport syndrome
+      proband: c.1096G>A (p.Gly366Arg): ClinVar conflicting, carrier p=0.50
+      partner: not tested; population prior 1 in 100  ->  child risk 1 in 800
+  HBB        sickle cell disease and related diseases
+      proband: c.364G>T (p.Glu122Ter): ClinVar Pathogenic; possible mosaic, transmission modeled at blood fraction (14%); call confidence x0.7, heterozygous p=0.69; c.20A>T (p.Glu7Val): ClinVar Pathogenic, carrier p=0.99
+      partner: not tested; population prior 1 in 500  ->  child risk 1 in 1,800
+  RPE65      RPE65-related recessive retinopathy
+      proband: chr1-68439257-GA-G: predicted LoF; call confidence x0.7, carrier p=0.63
+      partner: not tested; population prior 1 in 333  ->  child risk 1 in 2,100
+  AGXT       primary hyperoxaluria type 1
+      proband: chr2-240870675-TG-T: predicted LoF; call confidence x0.1, carrier p=0.09; chr2-240870681-CCA-C: predicted LoF; call confidence x0.1, carrier p=0.09
+      partner: not tested; population prior 1 in 333  ->  child risk 1 in 7,600
+
+PARTNER CARRIER / VUS GENES
+------------------------------------------------------------------------------------------------
+  DMD        Duchenne/Becker muscular dystrophy
+      partner: CARRIER: exon 45 deletion
+      proband: not passed to XY offspring  ->  child risk 50%
+  CFTR       cystic fibrosis
+      partner: CARRIER: c.1624G>T
+      proband: c.1521_1523del (p.Phe508del): ClinVar Pathogenic, carrier p=0.99; chr7-117592669-T-A: predicted (SpliceAI), carrier p=0.17; p.880VL>880V: predicted (PM4), carrier p=0.17  ->  child risk 1 in 3
+
+ALL GENES, HIGHEST RISK FIRST
+------------------------------------------------------------------------------------------------
+  gene       mode           child risk         partner
+  DMD        X-linked       50%                carrier
+  CFTR       recessive      1 in 3             carrier
+  GJB2       recessive      1 in 192           not_tested
+  FMR1       X-linked       1 in 302           not_tested
+  COL4A3     recessive      1 in 800           not_tested
+  HBB        recessive      1 in 1,800         not_tested
+  G6PD       X-linked       1 in 2,000         not_tested
+  RPE65      recessive      1 in 2,100         not_tested
+  AGXT       recessive      1 in 7,600         not_tested
+  PAH        recessive      1 in 40,300        negative
+  SMN1       recessive      1 in 225,600       negative
+  ABCD1      X-linked       0                  not_tested
+  AVPR2      X-linked       0                  not_tested
+  BTK        X-linked       0                  not_tested
+  CHM        X-linked       0                  not_tested
+  F8         X-linked       0                  not_tested
+  F9         X-linked       0                  not_tested
+  GLA        X-linked       0                  not_tested
+  IL2RG      X-linked       0                  not_tested
+  L1CAM      X-linked       0                  not_tested
+  MTM1       X-linked       0                  not_tested
+  NR0B1      X-linked       0                  not_tested
+  OCRL       X-linked       0                  not_tested
+  OTC        X-linked       0                  not_tested
+  RPGR       X-linked       0                  not_tested
+  RS1        X-linked       0                  not_tested
+  SLC6A8     X-linked       0                  not_tested
+  WAS        X-linked       0                  not_tested
+  HBA1       recessive      not computable yet not_tested
+  HBA2       recessive      not computable yet not_tested
+
+MODEL ASSUMPTIONS (configurable in carrier/data.py)
+------------------------------------------------------------------------------------------------
+  - ClinVar priors: Pathogenic=0.99, Likely pathogenic=0.9, conflicting=0.5; LoF=0.9 (0.5 NMD
+    escape); stage-3 calls use calibrated Bayesian posteriors.
+  - Call-reality weights: clean=1.0, QC flag=0.7, paralog=0.5, net in-frame cluster=0.1.
+  - Negative proband genes use prior (max) reduced by 0.9 x coding callability (0 sensitivity
+    for structural/paralog loci).
+  - Negative partner genes use printed lab residual risk when available, else Bayesian residual
+    with default DR {'sequencing': 0.95, 'sequencing+deldup': 0.98, 'copy_number': 0.95,
+    'repeat_sizing': 0.99, 'targeted_genotyping': 0.5, '': 0.9}.
+  - Research and educational use only; confirm findings in a CLIA laboratory before clinical
+    use.

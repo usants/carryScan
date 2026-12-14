@@ -1,0 +1,523 @@
+HERITABLE-RISK CARRIER SCAN
+================================================================================================
+run folder: run    proband sex: XY    stage 2 finished: 2026-12-13 21:54
+inputs: synthetic.gvcf.gz; ClinVar clinvar_20261019.vcf.gz; GenCC gencc_submissions_2026-10-25.tsv; Ensembl Homo_sapiens.GRCh38.116.gff3.gz
+gene universe: 4880 tier-A (definitive/strong/moderate) + 224 tier-B (supportive) genes
+
+WHAT THIS RUN COVERS
+  done: genome-wide ClinVar P/LP join (any star level), predicted loss-of-function in disease
+    genes, 52 resolved multi-ancestry founder sites, structural founder depth checks, and per-
+    gene coding callability; stage 3: ClinGen-calibrated REVEL/AlphaMissense rare missense,
+    SpliceAI splice predictions, in-frame indels, gnomAD v4.1 frequency checks (BA1/unrated
+    LoF), and net in-frame indel clusters
+  gVCF limits (use FASTQ paralog callers or clinical assays): SMN1/SMN2, HBA1/HBA2, CYP21A2,
+    GBA1, other paralogous loci, repeat expansions (FMR1, etc.), exon-level CNVs/SVs, and Y AZF
+    copy number
+
+HOW TO READ IT
+  RECESSIVE: a heterozygous carrier transmits the allele to 50% of children; a child is affected
+    only if the partner also transmits a pathogenic allele in the same gene.
+  DOMINANT: 50% transmission per child regardless of partner status; embryo testing (PGT-M)
+    applies if confirmed.
+  X-LINKED: for a 46,XY proband, transmitted to every daughter and no son; for a 46,XX proband,
+    50% transmission per child (sons inheriting an XLR allele are affected).
+  confidence HIGH = ClinVar-backed or clear LoF with clean read QC; REVIEW = QC flag,
+    conflicting ClinVar, 0 stars, paralog gene, or NMD escape.
+  PREDICTED findings (stage 3) are unclassified variants with a Bayesian posterior probability
+    of pathogenicity from the ClinGen prior (4.41%) updated by calibrated evidence points (1 pt
+    ~9%, 2 pt ~17%, 3 pt ~29%, 4 pt ~46%).
+
+SUMMARY
+  recessive                          2 high     5 review     4 predicted
+  dominant                           0 high     1 review     0 predicted
+  X-linked                           1 high     0 review     0 predicted
+  Y                                  0 high     0 review     0 predicted
+  mitochondrial                      0 high     0 review     0 predicted
+  outside curated disease genes      0 high     0 review     0 predicted
+  set aside (common in gnomAD / unrated LoF filter): 2
+  (3 recessive finding(s) in genes with both AR and AD conditions; cross-referenced under DOMINANT)
+
+RECESSIVE CARRIER FINDINGS — clinically relevant when partner carries the same gene
+------------------------------------------------------------------------------------------------
+  CFTR  —  heterozygous, reaches 1 in 2 children  —  confidence: HIGH
+    variant: NM_000492.3(CFTR):c.1521_1523del (p.Phe508del)  [chr7-117559590-ATCT-A]
+    evidence: ClinVar Pathogenic (4 stars; practice guideline; VariationID 7105); consequence
+      inframe_deletion (507IF>507I)
+    conditions for this gene: AR: cystic fibrosis [Definitive] | congenital bilateral aplasia of
+      vas deferens from CFTR mutation [Definitive] | congenital bilateral absence of vas
+      deferens [Supportive]
+    ClinVar condition for this exact variant: Congenital bilateral aplasia of vas deferens from
+      CFTR mutation; Cystic fibrosis; CFTR-related disorder
+    reads: depth 29, ref/alt 15/14 (AB 0.483), GQ 60, filter PASS
+    hard locus: poly-T/TG tract (5T) in intron 9 — confirm via read-level caller or clinical
+      assay
+
+  HBB  —  heterozygous, reaches 1 in 2 children  —  confidence: HIGH
+    variant: NM_000518.5(HBB):c.20A>T (p.Glu7Val)  [chr11-5227002-T-A]
+    evidence: ClinVar Pathogenic (2 stars; criteria provided, multiple submitters, no conflicts;
+      VariationID 15333); consequence missense (7E>7V)
+    conditions for this gene: AR: sickle cell disease and related diseases [Definitive] | beta-
+      thalassemia HBB/LCRB [Definitive] | sickle cell disease [Definitive] | beta thalassemia
+      [Definitive]; AD: hemoglobin M disease [Definitive] | dominant beta-thalassemia
+      [Definitive] | unstable hemoglobin disease [Definitive] | erythrocytosis, familial, 6
+      [Definitive]; SD: beta-thalassemia HBB/LCRB [Definitive]
+    ClinVar condition for this exact variant: Sickle cell-hemoglobin C disease; Beta-thalassemia
+      HBB/LCRB; Dominant beta-thalassemia
+    reads: depth 31, ref/alt 16/15 (AB 0.484), GQ 60, filter PASS
+    hard locus: large beta-cluster deletions (delta-beta thalassemia, HPFH) — confirm via read-
+      level caller or clinical assay
+    stage 3 note: 1000G subpop frequency 2.9% (lower 95% bound 1.3%); ClinVar-rated, kept
+      (possible founder allele)
+
+  AGXT  —  heterozygous, reaches 1 in 2 children  —  confidence: REVIEW
+    variant: AGXT 130PGGHYTLQEVEE..393>130PEATTHCRRWRR..153  [chr2-240870675-TG-T]
+    evidence: consequence frameshift (130PGGHYTLQEVEE..393>130PEATTHCRRWRR..153); 198 ClinVar
+      P/LP truncating variants in this gene
+    conditions for this gene: AR: primary hyperoxaluria type 1 [Definitive] | alanine glyoxylate
+      aminotransferase deficiency [Definitive]
+    reads: depth 27, ref/alt 14/13 (AB 0.481), GQ 60, filter PASS; QC: NET_INFRAME_CLUSTER
+    stage 3 note: 2 indels within 10 bp sum to net -3 bp (multiple of 3): likely one in-frame
+      change split across calls
+
+  AGXT  —  heterozygous, reaches 1 in 2 children  —  confidence: REVIEW
+    variant: AGXT 132GHYTLQEVEEGL..393>132GLHTAGGGGGPG..166  [chr2-240870681-CCA-C]
+    evidence: consequence frameshift (132GHYTLQEVEEGL..393>132GLHTAGGGGGPG..166); 198 ClinVar
+      P/LP truncating variants in this gene
+    conditions for this gene: AR: primary hyperoxaluria type 1 [Definitive] | alanine glyoxylate
+      aminotransferase deficiency [Definitive]
+    reads: depth 26, ref/alt 14/12 (AB 0.462), GQ 60, filter PASS; QC: NET_INFRAME_CLUSTER
+    stage 3 note: 2 indels within 10 bp sum to net -3 bp (multiple of 3): likely one in-frame
+      change split across calls
+
+  COL4A3  —  heterozygous, reaches 1 in 2 children  —  confidence: REVIEW
+    variant: NM_000091.5(COL4A3):c.1096G>A (p.Gly366Arg)  [chr2-227259859-G-A]
+    evidence: ClinVar Conflicting classifications of pathogenicity (1 star; criteria provided,
+      conflicting classifications; VariationID 562384); submitters disagree: Pathogenic
+      (4)|Likely pathogenic (2)|Uncertain significance (2); consequence missense (366G>366R)
+    conditions for this gene: AR: autosomal recessive Alport syndrome [Definitive] | Alport
+      syndrome 3b, autosomal recessive [Definitive]; AD: Alport syndrome 3b, autosomal recessive
+      [Definitive] | hematuria, benign familial, 1 [Strong] | autosomal dominant Alport syndrome
+      [Strong]; SD: Alport syndrome [Definitive]
+    ClinVar condition for this exact variant: Autosomal recessive Alport syndrome; Alport
+      syndrome 3b, autosomal recessive; Autosomal dominant Alport syndrome
+    reads: depth 29, ref/alt 14/15 (AB 0.517), GQ 60, filter PASS
+
+  GJB2  —  heterozygous, reaches 1 in 2 children  —  confidence: REVIEW
+    variant: NM_004004.6(GJB2):c.35del (p.Gly12fs)  [chr13-20189546-AC-A]
+    evidence: ClinVar Pathogenic (3 stars; reviewed by expert panel; VariationID 17004);
+      consequence frameshift (12GVNKHSTSIGKI..227>12V*); flags: NMD_ESCAPE_LAST_EXON,
+      WITHIN_FIRST_100BP_CDS (may escape nonsense-mediated decay)
+    conditions for this gene: AR: nonsyndromic genetic hearing loss [Definitive] | autosomal
+      recessive nonsyndromic hearing loss 1A [Definitive] | hearing loss, autosomal recessive
+      [Supportive]; AD: hearing loss disorder [Definitive] | ichthyosis, hystrix-like, with
+      hearing loss [Definitive] | palmoplantar keratoderma-deafness syndrome [Definitive] |
+      keratoderma hereditarium mutilans [Definitive]
+    ClinVar condition for this exact variant: Ichthyosis, hystrix-like, with hearing loss;
+      Autosomal recessive nonsyndromic hearing loss 1A; Autosomal recessive nonsyndromic hearing
+      loss 104
+    reads: depth 29, ref/alt 25/4 (AB 0.138), GQ 60, filter PASS; QC: AB_OUTSIDE_0.30-0.70,
+      HOMOPOLYMER
+
+  RPE65  —  heterozygous, reaches 1 in 2 children  —  confidence: REVIEW
+    variant: RPE65 264FLSSWSLWGANY..534>264SFLHGVFGEPTT..324  [chr1-68439257-GA-G]
+    evidence: consequence frameshift (264FLSSWSLWGANY..534>264SFLHGVFGEPTT..324); 249 ClinVar
+      P/LP truncating variants in this gene
+    conditions for this gene: AR: RPE65-related recessive retinopathy [Definitive] | Leber
+      congenital amaurosis 2 [Definitive] | retinitis pigmentosa [Definitive] | retinitis
+      pigmentosa 20 [Strong]; AD: retinitis pigmentosa 87 with choroidal involvement
+      [Definitive] | RPE65-related dominant retinopathy [Strong] | retinitis pigmentosa
+      [Supportive] | Leber congenital amaurosis [Supportive]
+    reads: depth 27, ref/alt 14/13 (AB 0.481), GQ 60, filter PASS
+    ACMG SF v3.2 actionable gene
+    stage 3 note: 3 homozygotes in gnomAD (recessive onset: variable); kept for review
+
+  Predicted (stage 3), highest probability first:
+  PAH  —  heterozygous, reaches 1 in 2 children  —  predicted rare missense: probability pathogenic ~46%  (HIGH)
+    variant: PAH 204Y>204S  [chr12-102855231-T-G]
+    evidence: consequence missense; REVEL 0.950; AlphaMissense 0.995 (likely pathogenic); scored
+      by REVEL, 4 ClinGen point(s)
+    frequency: gnomAD: below 0.001% in every population, or absent
+    conditions for this gene: AR: phenylketonuria [Definitive] | classic phenylketonuria
+      [Definitive] | maternal phenylketonuria [Supportive] | tetrahydrobiopterin-responsive
+      phenylketonuria [Supportive]
+    reads: depth 30, ref/alt 15/15 (AB 0.5), GQ 60, filter PASS
+
+  CFTR  —  heterozygous, reaches 1 in 2 children  —  predicted possible splice effect: probability pathogenic ~17%  (HIGH)
+    variant: [chr7-117592669-T-A]
+    evidence: consequence intron; SpliceAI 0.80; scored by SpliceAI, 2 ClinGen point(s)
+    frequency: gnomAD popmax 0.002% (nfe); NFE 0.002%, AMR 0, AFR 0; homozygotes 0
+    conditions for this gene: AR: cystic fibrosis [Definitive] | congenital bilateral aplasia of
+      vas deferens from CFTR mutation [Definitive] | congenital bilateral absence of vas
+      deferens [Supportive]
+    reads: depth 27, ref/alt 13/14 (AB 0.519), GQ 60, filter PASS
+    hard locus: poly-T/TG tract (5T) in intron 9 — confirm via read-level caller or clinical
+      assay
+
+  CFTR  —  heterozygous, reaches 1 in 2 children  —  predicted in-frame length change: probability pathogenic ~17%  (HIGH)
+    variant: CFTR 880VL>880V  [chr7-117602844-GTGC-G]
+    evidence: consequence inframe_deletion; scored by PM4, 2 ClinGen point(s)
+    frequency: gnomAD: below 0.001% in every population, or absent
+    conditions for this gene: AR: cystic fibrosis [Definitive] | congenital bilateral aplasia of
+      vas deferens from CFTR mutation [Definitive] | congenital bilateral absence of vas
+      deferens [Supportive]
+    reads: depth 25, ref/alt 12/13 (AB 0.52), GQ 60, filter PASS
+    hard locus: poly-T/TG tract (5T) in intron 9 — confirm via read-level caller or clinical
+      assay
+
+  PAH  —  heterozygous, reaches 1 in 2 children  —  predicted rare missense: probability pathogenic ~4%  (REVIEW)
+    variant: PAH 318I>318N  [chr12-102846911-A-T]
+    evidence: consequence missense; REVEL 0.950; scored by REVEL +4, gnomAD homozygotes -4
+      (ClinGen BS2; recessive onset early) = 0 point(s)
+    frequency: gnomAD popmax 0.3% (amr); NFE 0.05%, AMR 0.3%, AFR 0; homozygotes 3
+    conditions for this gene: AR: phenylketonuria [Definitive] | classic phenylketonuria
+      [Definitive] | maternal phenylketonuria [Supportive] | tetrahydrobiopterin-responsive
+      phenylketonuria [Supportive]
+    reads: depth 29, ref/alt 14/15 (AB 0.517), GQ 60, filter PASS; QC: GNOMAD_HOMOZYGOTES_3
+
+
+DOMINANT — 1 in 2 transmission regardless of partner status
+------------------------------------------------------------------------------------------------
+  COL4A3  —  heterozygous, reaches 1 in 2 children  —  confidence: REVIEW
+    variant: NM_000091.5(COL4A3):c.1096G>A (p.Gly366Arg)  [chr2-227259859-G-A]
+    evidence: ClinVar Conflicting classifications of pathogenicity (1 star; criteria provided,
+      conflicting classifications; VariationID 562384); submitters disagree: Pathogenic
+      (4)|Likely pathogenic (2)|Uncertain significance (2); consequence missense (366G>366R)
+    conditions for this gene: AR: autosomal recessive Alport syndrome [Definitive] | Alport
+      syndrome 3b, autosomal recessive [Definitive]; AD: Alport syndrome 3b, autosomal recessive
+      [Definitive] | hematuria, benign familial, 1 [Strong] | autosomal dominant Alport syndrome
+      [Strong]; SD: Alport syndrome [Definitive]
+    ClinVar condition for this exact variant: Autosomal recessive Alport syndrome; Alport
+      syndrome 3b, autosomal recessive; Autosomal dominant Alport syndrome
+    reads: depth 29, ref/alt 14/15 (AB 0.517), GQ 60, filter PASS
+    also listed under RECESSIVE; heterozygous carriers can be affected (heterozygotes: autosomal
+      dominant Alport syndrome / thin basement membrane nephropathy).
+
+  Genes with both recessive and dominant conditions, listed under RECESSIVE above. Check
+    variant-specific mechanism before treating as dominant:
+    GJB2 — see the recessive section. Dominant conditions: hearing loss disorder [Definitive]
+      ClinVar condition for this variant: Ichthyosis, hystrix-like, with hearing loss; Autosomal
+        recessive nonsyndromic hearing loss 1A; Autosomal recessive nonsyndromic hearing loss
+        104
+    HBB — see the recessive section. Dominant conditions: hemoglobin M disease [Definitive]
+      ClinVar condition for this variant: Sickle cell-hemoglobin C disease; Beta-thalassemia
+        HBB/LCRB; Dominant beta-thalassemia
+    RPE65 — see the recessive section. Dominant conditions: retinitis pigmentosa 87 with
+      choroidal involvement [Definitive]
+
+
+X-LINKED — sex-dependent transmission
+------------------------------------------------------------------------------------------------
+  G6PD  —  hemizygous, reaches every daughter; no son  —  confidence: HIGH
+    variant: NM_000402.4(G6PD):c.292G>A (p.Val98Met)  [chrX-154536002-C-T]
+    evidence: ClinVar Pathogenic/Likely pathogenic (2 stars; criteria provided, multiple
+      submitters, no conflicts; VariationID 37123); consequence missense (68V>68M)
+    conditions for this gene: XL: anemia, nonspherocytic hemolytic, due to G6PD deficiency
+      [Definitive] | G6PD deficiency [Definitive] | class I glucose-6-phosphate dehydrogenase
+      deficiency [Supportive]
+    ClinVar condition for this exact variant: Anemia, nonspherocytic hemolytic, due to G6PD
+      deficiency; G6PD deficiency; G6PD-related disorders
+    hemizygous X allele: expressed in a 46,XY proband; personal clinical history informs
+      severity
+    reads: depth 16, ref/alt 0/16 (AB 1.0), GQ 60, filter PASS
+
+
+Y CHROMOSOME — paternal transmission to sons
+------------------------------------------------------------------------------------------------
+  none found in stages run so far
+
+MITOCHONDRIAL — maternal transmission only
+------------------------------------------------------------------------------------------------
+  none found in stages run so far
+
+OTHER CLINVAR P/LP — outside curated universe or inheritance mode unknown
+------------------------------------------------------------------------------------------------
+  none found in stages run so far
+
+FOUNDER SITES (explicitly checked regardless of frequency filters)
+------------------------------------------------------------------------------------------------
+  CARRIER = allele present; CONFIRMED_REFERENCE = all bases read at depth/GQ floor without call; NOT_READABLE = insufficient depth/GQ
+  Ashkenazi/converso
+    NOT_READABLE           ASPA E285A (Canavan)  (ASPA c.854A>C)
+                             0/1 bases readable
+    NOT_READABLE           ASPA Y231X (Canavan)  (ASPA c.693C>A)
+                             0/1 bases readable
+    NOT_READABLE           BCKDHB R183P (maple syrup urine disease 1B)  (BCKDHB c.548G>C)
+                             0/1 bases readable
+    NOT_READABLE           BLM blmAsh (Bloom syndrome)  (BLM c.2207_2212delinsTAGATTC)
+                             0/8 bases readable
+    NOT_READABLE           DLD G229C (DLD deficiency)  (DLD c.685G>T)
+                             0/1 bases readable
+    NOT_READABLE           DLD Y35X (DLD deficiency)  (DLD c.104dup)
+                             0/3 bases readable
+    NOT_READABLE           ELP1 IVS20+6T>C (familial dysautonomia)  (ELP1 c.2204+6T>C)
+                             0/1 bases readable
+    NOT_READABLE           FANCC IVS4+4A>T (Fanconi anemia C)  (FANCC c.456+4A>T)
+                             0/1 bases readable
+    NOT_READABLE           GBA1 N370S (Gaucher)  (GBA1 c.1226A>G)
+                             0/1 bases readable | paralog/hard locus: confirm via read stage or
+                               clinical assay
+    NOT_READABLE           GBA1 84GG (Gaucher)  (GBA1 c.84dup)
+                             0/3 bases readable | paralog/hard locus: confirm via read stage or
+                               clinical assay
+    NOT_READABLE           GBA1 L444P (Gaucher; pseudogene-derived)  (GBA1 c.1448T>C)
+                             0/1 bases readable | paralog/hard locus: confirm via read stage or
+                               clinical assay
+    CONFIRMED_REFERENCE    GJB2 167delT (hearing loss)  (GJB2 c.167del)
+    NOT_READABLE           HEXA +TATC 1278 (Tay-Sachs)  (HEXA c.1274_1277dup)
+                             0/6 bases readable
+    NOT_READABLE           HEXA IVS12+1G>C (Tay-Sachs)  (HEXA c.1421+1G>C)
+                             0/1 bases readable
+    NOT_READABLE           HEXA IVS9+1G>A (Tay-Sachs)  (HEXA c.1073+1G>A)
+                             0/1 bases readable
+    NOT_READABLE           HEXA G269S (late-onset Tay-Sachs)  (HEXA c.805G>A)
+                             0/1 bases readable
+    NOT_READABLE           MCOLN1 IVS3-2A>G (mucolipidosis IV)  (MCOLN1 c.406-2A>G)
+                             0/1 bases readable
+    NOT_READABLE           SMPD1 R496L (Niemann-Pick A)  (SMPD1 c.1493G>T)
+                             0/1 bases readable
+    NOT_READABLE           SMPD1 fsP330 (Niemann-Pick A)  (SMPD1 c.996del)
+                             0/3 bases readable
+    NOT_READABLE           SMPD1 L302P (Niemann-Pick A)  (SMPD1 c.911T>C)
+                             0/1 bases readable
+    NOT_READABLE           TMEM216 R73L (Joubert 2)  (TMEM216 c.218G>T)
+                             0/1 bases readable
+  Canary Islands
+    CONFIRMED_REFERENCE    AGXT I244T (primary hyperoxaluria type 1)  (AGXT c.731T>C)
+  Caribbean/Puerto Rican
+    NOT_READABLE           HPS1 16-bp duplication (Hermansky-Pudlak type 1)  (HPS1 c.1472_1487dup)
+                             0/18 bases readable
+  Iberian/Mediterranean
+    NOT_READABLE           ATP7B H1069Q (Wilson disease)  (ATP7B c.3207C>A)
+                             0/1 bases readable
+    NOT_READABLE           ATP7B M645R (Wilson disease, common in Spain)  (ATP7B c.1934T>G)
+                             0/1 bases readable
+    CARRIER                CFTR F508del  (CFTR c.1521_1523del)
+                             heterozygous GT=0/1 AD=15,14 DP=29 GQ=60 FILTER=PASS | paralog/hard
+                               locus: confirm via read stage or clinical assay
+    CONFIRMED_REFERENCE    CFTR G542X  (CFTR c.1624G>T)
+    CONFIRMED_REFERENCE    CFTR N1303K  (CFTR c.3909C>G)
+    CONFIRMED_REFERENCE    CFTR R334W  (CFTR c.1000C>T)
+    CONFIRMED_REFERENCE    CFTR 1811+1.6kbA>G  (CFTR c.1680-886A>G)
+    CONFIRMED_REFERENCE    CFTR 711+1G>T  (CFTR c.579+1G>T)
+    CONFIRMED_REFERENCE    CFTR 2183AA>G  (CFTR c.2051_2052delinsG)
+    CONFIRMED_REFERENCE    G6PD Mediterranean (S188F in older numbering)  (G6PD c.653C>T)
+    CARRIER                GJB2 35delG (hearing loss)  (GJB2 c.35del)
+                             heterozygous GT=0/1 AD=25,4 DP=29 GQ=60 FILTER=PASS
+    CONFIRMED_REFERENCE    HBB codon 39 (beta0-thalassemia)  (HBB c.118C>T)
+    CONFIRMED_REFERENCE    HBB IVS-I-110 (beta+-thalassemia)  (HBB c.93-21G>A)
+    CONFIRMED_REFERENCE    HBB IVS-I-1 (beta0-thalassemia)  (HBB c.92+1G>A)
+    CONFIRMED_REFERENCE    HBB IVS-I-6 (beta+-thalassemia)  (HBB c.92+6T>C)
+    NOT_READABLE           MEFV M694V (familial Mediterranean fever)  (MEFV c.2080A>G)
+                             0/1 bases readable
+    NOT_READABLE           MEFV M680I  (MEFV c.2040G>C)
+                             0/1 bases readable
+    NOT_READABLE           MEFV V726A  (MEFV c.2177T>C)
+                             0/1 bases readable
+    NOT_READABLE           MEFV M694I  (MEFV c.2082G>A)
+                             0/1 bases readable
+    NOT_READABLE           PAH R408W (phenylketonuria)  (PAH c.1222C>T)
+                             0/1 bases readable
+    NOT_READABLE           PAH IVS12+1G>A  (PAH c.1315+1G>A)
+                             0/1 bases readable
+    NOT_READABLE           PAH R261Q  (PAH c.782G>A)
+                             0/1 bases readable
+    NOT_READABLE           PAH IVS10-11G>A  (PAH c.1066-11G>A)
+                             0/1 bases readable
+    NOT_READABLE           PAH V388M  (PAH c.1162G>A)
+                             0/1 bases readable
+    NOT_READABLE           PAH R252W  (PAH c.754C>T)
+                             0/1 bases readable
+  West African
+    CARRIER                G6PD A- (V68M in older numbering)  (G6PD c.292G>A)
+                             hemizygous GT=1 AD=0,16 DP=16 GQ=60 FILTER=PASS
+    CONFIRMED_REFERENCE    G6PD A (N126D in older numbering; A- when with V68M)  (G6PD c.466A>G)
+    CARRIER                HbS (sickle cell, E6V)  (HBB c.20A>T)
+                             heterozygous GT=0/1 AD=16,15 DP=31 GQ=60 FILTER=PASS | paralog/hard
+                               locus: confirm via read stage or clinical assay
+    CONFIRMED_REFERENCE    HbC (E6K)  (HBB c.19G>A)
+  Caribbean/Puerto Rican
+    POSSIBLE_HETEROZYGOUS_DELETION HPS3 3.9-kb deletion (Hermansky-Pudlak type 3)
+                             POSSIBLE_HETEROZYGOUS_DELETION (depth about half; confirm via read
+                               stage or lab); depth vs 20-kb flanks 0.5, balanced heterozygous
+                               sites inside 0
+
+KIDNEY STONE, URATE, AND COLLAGEN IV GENES (optional panel view)
+------------------------------------------------------------------------------------------------
+  Monogenic nephrolithiasis and nephrocalcinosis genes (Halbritter et al. 2015), urate-handling
+    genes, and collagen IV genes associated with hematuria.
+  SLC3A1    cystine stones (cystinuria A) [AR]
+            NM_000341.4(SLC3A1):c.82G>T (p.Glu28Ter)  [chr2-44275617-G-T] heterozygous (set
+              aside: low-fraction library artifact)
+            NM_000341.4(SLC3A1):c.1854G>A (p.Met618Ile)  [chr2-44320435-G-A] homozygous (set
+              aside as common)
+            100.0% of coding sequence read
+  SLC7A9    cystine stones (cystinuria B) [AR; carriers may excrete more cystine]
+            nothing found; 0.0% of coding sequence read
+  AGXT      calcium oxalate (primary hyperoxaluria 1) [AR]
+            AGXT 130PGGHYTLQEVEE..393>130PEATTHCRRWRR..153  [chr2-240870675-TG-T] heterozygous
+              (2_lof, REVIEW)
+            AGXT 132GHYTLQEVEEGL..393>132GLHTAGGGGGPG..166  [chr2-240870681-CCA-C] heterozygous
+              (2_lof, REVIEW)
+            100.0% of coding sequence read
+  GRHPR     calcium oxalate (primary hyperoxaluria 2) [AR]
+            nothing found; 0.0% of coding sequence read
+  HOGA1     calcium oxalate (primary hyperoxaluria 3); heterozygotes raise stone risk [AR]
+            nothing found; 0.0% of coding sequence read
+  APRT      2,8-dihydroxyadenine stones [AR]
+            nothing found; 0.0% of coding sequence read
+  XDH       xanthine stones (xanthinuria 1) [AR]
+            nothing found; 0.0% of coding sequence read
+  SLC22A12  uric acid stones with renal hypouricemia (URAT1) [AR; heterozygotes affected]
+            nothing found; 0.0% of coding sequence read
+  SLC2A9    uric acid stones with renal hypouricemia (GLUT9) [AR/AD]
+            nothing found; 0.0% of coding sequence read
+  ABCG2     urate underexcretion (gout, uric acid stones) [common risk alleles]
+            nothing found; not in gene universe
+  CYP24A1   calcium stones, hypercalcemia (vitamin D catabolism) [AR; heterozygotes possible]
+            nothing found; 0.0% of coding sequence read
+  SLC34A1   calcium phosphate stones, hypophosphatemia (NaPi-IIa) [AR/AD]
+            nothing found; 0.0% of coding sequence read
+  SLC34A3   calcium stones, hypophosphatemic rickets with hypercalciuria (NaPi-IIc) [AR; heterozygotes hypercalciuric]
+            nothing found; 0.0% of coding sequence read
+  CASR      hypercalciuria (autosomal dominant hypocalcemia) [AD]
+            nothing found; 0.0% of coding sequence read
+  CLDN16    nephrocalcinosis, magnesium wasting (FHHNC) [AR]
+            nothing found; 0.0% of coding sequence read
+  CLDN19    nephrocalcinosis, magnesium wasting (FHHNC with eye findings) [AR]
+            nothing found; 0.0% of coding sequence read
+  SLC4A1    distal renal tubular acidosis, calcium phosphate stones [AD/AR]
+            nothing found; 0.0% of coding sequence read
+  ATP6V1B1  distal renal tubular acidosis with deafness [AR]
+            nothing found; 0.0% of coding sequence read
+  ATP6V0A4  distal renal tubular acidosis [AR]
+            nothing found; 0.0% of coding sequence read
+  CLCN5     Dent disease, hypercalciuria (X-linked) [XLR]
+            nothing found; 0.0% of coding sequence read
+  OCRL      Dent disease 2 / Lowe syndrome (X-linked) [XLR]
+            nothing found; 0.0% of coding sequence read
+  ADCY10    absorptive hypercalciuria (susceptibility) [AD]
+            nothing found; 0.0% of coding sequence read
+  SLC26A1   calcium oxalate stones [AR]
+            nothing found; 0.0% of coding sequence read
+  SLC26A6   calcium oxalate stones (oxalate secretion) [AD susceptibility]
+            nothing found; not in gene universe
+  VDR       hypercalciuria (susceptibility) [AD/AR]
+            nothing found; 0.0% of coding sequence read
+  SLC12A1   Bartter syndrome 1, nephrocalcinosis [AR]
+            nothing found; 0.0% of coding sequence read
+  KCNJ1     Bartter syndrome 2, nephrocalcinosis [AR]
+            nothing found; 0.0% of coding sequence read
+  CLDN2     calcium stones (X-linked) [XL]
+            nothing found; not in gene universe
+  COL4A3    hematuria / thin basement membrane [AD and AR]
+            NM_000091.5(COL4A3):c.1096G>A (p.Gly366Arg)  [chr2-227259859-G-A] heterozygous
+              (1c_clinvar_conflicting, REVIEW)
+            100.0% of coding sequence read
+  COL4A4    hematuria / thin basement membrane [AD and AR]
+            nothing found; 0.0% of coding sequence read
+  COL4A5    X-linked Alport syndrome [XL]
+            nothing found; 0.0% of coding sequence read
+
+SET ASIDE: COMMON IN gnomAD (ClinGen BA1) OR UNRATED LoF FILTERED
+------------------------------------------------------------------------------------------------
+  RPE65  —  heterozygous  —  RPE65 509DLSEVARAEVEI..534>509A*  [chr1-68429851-GT-G]
+    unrated loss of function set aside: gnomAD flags this site (AC0;RF) and sees it in 2.0% of
+      some population
+  SLC3A1  —  homozygous  —  NM_000341.4(SLC3A1):c.1854G>A (p.Met618Ile)  [chr2-44320435-G-A]
+    gnomAD filtering AF 40.0% in afr (homozygotes in gnomAD: 30000); exceeds BA1 (5%)
+
+POSSIBLE MOSAIC CALLS (low fraction, alt reads in both orientations)
+------------------------------------------------------------------------------------------------
+  Low-fraction calls with alt reads on both read-pair orientations. Deep amplicon sequencing is
+    required to confirm true mosaicism and assess germline transmission fraction.
+  HBB  —  5 of 35 reads (14%)  —  alt reads F1R2/F2R1 3/2  —  NM_000518.5(HBB):c.364G>T (p.Glu122Ter)  [chr11-5225678-C-A]
+
+SET ASIDE: LOW-FRACTION LIBRARY ARTIFACTS
+------------------------------------------------------------------------------------------------
+  Low-fraction calls whose alt reads fall on a single read-pair orientation (signature of
+    library preparation damage such as 8-oxoguanine G>T).
+  SLC3A1  —  3 alt reads, F1R2/F2R1 3/0  —  [chr2-44275617-G-T]
+
+SET ASIDE: COMMON AT gnomAD-FILTERED SITES (stage 3)
+------------------------------------------------------------------------------------------------
+  CFTR  —  heterozygous  —  missense 1111F>1111Y [chr7-117611773-T-A]  (gnomAD popmax 8%, site filter on)
+
+SET ASIDE: TOO COMMON IN 1000G SUBPOP (stage 3)
+------------------------------------------------------------------------------------------------
+  PAH  —  heterozygous  —  missense 91L>91Q [chr12-102894815-A-T]  (1000G subpop 7 of 208, 3.36%)
+
+NOT SCORED: 1 rare splice-region variants lack precomputed SpliceAI scores (class 4u in calls_predicted.csv); run bin/run_spliceai.sh to score locally.
+
+CODING CALLABILITY (CDS +-10 bp, depth >=10 diploid / >=5 haploid, GQ >=20)
+------------------------------------------------------------------------------------------------
+  5,104 genes; median 0.000 readable; 9 >=99%, 5,095 <90%
+  Recessive and X-linked genes below 95% readable:
+    SAMD11         0.0% readable (2815 bases unread)
+    ISG15          0.0% readable (538 bases unread)
+    AGRN           0.0% readable (6858 bases unread)
+    TNFRSF4        0.0% readable (974 bases unread)
+    B3GALT6        0.0% readable (1010 bases unread)
+    INTS11         0.0% readable (2143 bases unread)
+    VWA1           0.0% readable (1398 bases unread)
+    ATAD3A         0.0% readable (2081 bases unread)
+    CFAP74         0.0% readable (5680 bases unread)
+    PEX10          0.0% readable (1101 bases unread)
+    WRAP73         0.0% readable (1623 bases unread)
+    TP73           0.0% readable (2171 bases unread)
+    CEP104         0.0% readable (3198 bases unread)
+    NPHP4          0.0% readable (4861 bases unread)
+    ESPN           0.0% readable (2825 bases unread)
+    PLEKHG5        0.0% readable (3421 bases unread)
+    TNFRSF9        0.0% readable (908 bases unread)
+    PARK7          0.0% readable (690 bases unread)
+    SLC45A1        0.0% readable (2407 bases unread)
+    H6PD           0.0% readable (2456 bases unread)
+    PIK3CD         0.0% readable (3575 bases unread)
+    NMNAT1         0.0% readable (920 bases unread)
+    PEX14          0.0% readable (1314 bases unread)
+    MASP2          0.0% readable (2281 bases unread)
+    MAD2L2         0.0% readable (796 bases unread)
+    MTHFR          0.0% readable (2191 bases unread)
+    PLOD1          0.0% readable (2564 bases unread)
+    MFN2           0.0% readable (2614 bases unread)
+    VPS13D         0.0% readable (14547 bases unread)
+    PLEKHM2        0.0% readable (3460 bases unread)
+    CLCNKA         0.0% readable (2444 bases unread)
+    CLCNKB         0.0% readable (2444 bases unread)
+    EPHA2          0.0% readable (3271 bases unread)
+    ATP13A2        0.0% readable (4123 bases unread)
+    SDHB           0.0% readable (1003 bases unread)
+    PADI3          0.0% readable (2315 bases unread)
+    PADI6          0.0% readable (2405 bases unread)
+    PAX7           0.0% readable (1698 bases unread)
+    ALDH4A1        0.0% readable (1992 bases unread)
+    EMC1           0.0% readable (3442 bases unread)
+    SLC66A1        0.0% readable (1016 bases unread)
+    PLA2G5         0.0% readable (497 bases unread)
+    PINK1          0.0% readable (1906 bases unread)
+    DDOST          0.0% readable (1540 bases unread)
+    ALPL           0.0% readable (1795 bases unread)
+    HSPG2          0.0% readable (15116 bases unread)
+    WNT4           0.0% readable (1156 bases unread)
+    C1QA           0.0% readable (778 bases unread)
+    C1QC           0.0% readable (778 bases unread)
+    C1QB           0.0% readable (796 bases unread)
+    EPHB2          0.0% readable (3281 bases unread)
+    GALE           0.0% readable (1247 bases unread)
+    HMGCL          0.0% readable (1158 bases unread)
+    FUCA1          0.0% readable (1561 bases unread)
+    RHD            0.0% readable (1454 bases unread)
+    RHCE           0.0% readable (1454 bases unread)
+    LDLRAP1        0.0% readable (1107 bases unread)
+    SELENON        0.0% readable (1911 bases unread)
+    TRIM63         0.0% readable (1242 bases unread)
+    DHDDS          0.0% readable (1162 bases unread)
+    ... 3527 more in gene_callability.csv
+
+LIMITS
+------------------------------------------------------------------------------------------------
+  For research and educational use only: confirm any actionable finding in a CLIA-certified lab
+    before clinical decisions.
+  A negative gene lowers residual carrier probability only in proportion to its coding
+    callability and assay sensitivity.
+  Bracketed IDs are left-aligned GRCh38 chrom-pos-ref-alt coordinates.

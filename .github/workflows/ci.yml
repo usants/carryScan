@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit and property-based tests
+        run: python3 tests/run_tests.py --unit
+
+      - name: Module selftests
+        run: |
+          python3 -m carrier.livefreq
+          python3 -m carrier.readcheck --selftest
+          python3 -m carrier.paralogs.cyp21a2_reads --selftest
+          python3 -m carrier --help
+
+      - name: Strict C helper compilation
+        run: |
+          cc -O3 -Wall -Wextra -Werror -o /tmp/bait carrier/readstage/bait.c
+          cc -O3 -Wall -Wextra -Werror -o /tmp/kcount carrier/paralogs/kcount.c
+          rm -f /tmp/bait /tmp/kcount
+
+      - name: Shell syntax check
+        run: bash -n bin/*.sh
+
+      - name: Privacy guard (no personal paths or genomic files tracked)
+        run: |
+          ! git grep -nE '/Users/|/home/' -- ':!.github/workflows/ci.yml'
+          ! git ls-files | grep -E '\.(gvcf|vcf|fastq|fq|bam|cram|sqlite)(\.gz)?$'

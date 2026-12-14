@@ -1,0 +1,62 @@
+PARTNER / DONOR SCREENING REQUEST
+================================================================================================
+Proband findings are research-grade (30x WGS) pending CLIA confirmation.
+
+AGXT — primary hyperoxaluria type 1 [Definitive]
+  reason: proband variant; proband: AGXT 130PGGHYTLQEVEE..393>130PEATTHCRRWRR..153
+    [chr2-240870675-TG-T] (confidence review)
+  recommended assay: full gene sequencing
+
+CFTR — cystic fibrosis [Definitive]
+  reason: proband variant; proband: NM_000492.3(CFTR):c.1521_1523del (p.Phe508del)
+    [chr7-117559590-ATCT-A] (confidence high)
+  recommended assay: full gene sequencing plus assay for poly-T/TG tract (5T) in intron 9
+
+COL4A3 — autosomal recessive Alport syndrome [Definitive]
+  reason: proband variant; proband: NM_000091.5(COL4A3):c.1096G>A (p.Gly366Arg)
+    [chr2-227259859-G-A] (confidence review)
+  recommended assay: full gene sequencing
+
+GJB2 — nonsyndromic genetic hearing loss [Definitive]
+  reason: proband variant; proband: NM_004004.6(GJB2):c.35del (p.Gly12fs)  [chr13-20189546-AC-A]
+    (confidence review)
+  recommended assay: full gene sequencing
+
+HBB — sickle cell disease and related diseases [Definitive]
+  reason: proband variant; proband: NM_000518.5(HBB):c.20A>T (p.Glu7Val)  [chr11-5227002-T-A]
+    (confidence high)
+  recommended assay: full gene sequencing plus assay for large beta-cluster deletions (delta-
+    beta thalassemia, HPFH)
+
+RPE65 — RPE65-related recessive retinopathy [Definitive]
+  reason: proband variant; proband: RPE65 264FLSSWSLWGANY..534>264SFLHGVFGEPTT..324
+    [chr1-68439257-GA-G] (confidence review)
+  recommended assay: full gene sequencing
+
+G6PD — anemia, nonspherocytic hemolytic, due to G6PD deficiency [Definitive]
+  reason: proband variant (X-linked); proband: NM_000402.4(G6PD):c.292G>A (p.Val98Met)
+    [chrX-154536002-C-T] (confidence high)
+  recommended assay: full gene sequencing
+
+PAH — phenylketonuria [Definitive]
+  reason: predicted variant (~46% posterior); proband: PAH 204Y>204S [chr12-102855231-T-G]
+    (confidence predicted)
+  recommended assay: full gene sequencing
+
+SMN1 — Spinal muscular atrophy
+  reason: standing: standard short-read sequencing misses common alleles; proband: requires
+    read-level/clinical assay
+  recommended assay: SMN1 copy number (MLPA/qPCR or validated NGS) plus the c.*3+80T>G silent-
+    carrier SNP; report residual risk for 2 copies
+
+HBA1/HBA2 — Alpha-thalassemia
+  reason: standing: standard short-read sequencing misses common alleles; proband: requires
+    read-level/clinical assay
+  recommended assay: deletion/duplication analysis of the alpha-globin cluster (-a3.7, -a4.2,
+    --SEA, --MED, --FIL, --THAI) plus sequencing
+
+FMR1 — Fragile X syndrome
+  reason: standing: standard short-read sequencing misses common alleles; proband: requires
+    read-level/clinical assay
+  recommended assay: CGG repeat sizing with AGG interruptions (required for egg source / XX
+    partner)
