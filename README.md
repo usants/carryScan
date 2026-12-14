@@ -1,5 +1,7 @@
 # Carrier Scan
 
+[![CI](https://github.com/usants/carryScan/actions/workflows/ci.yml/badge.svg)](https://github.com/usants/carryScan/actions/workflows/ci.yml)
+
 **Local-first 30× WGS carrier screening across ~5,100 disease genes — straight from your GRCh38 gVCF and raw FASTQs, with zero cloud upload and no full-genome BAM/CRAM required.**
 
 If you already have a 30× whole-genome gVCF (and optionally paired FASTQs), Carrier Scan runs a complete research-grade carrier screen on your own laptop or workstation. It pairs genome-wide ClinVar, predicted loss-of-function, and ClinGen-calibrated missense/splice scoring with per-gene coding callability, read-pair artifact filtering, alignment-free paralog callers (`SMN1`/`SMN2`, `CYP21A2`), a single-pass FASTQ Stage 4 (`HBA1`/`HBA2`, `GBA1`, `CYP2D6`, `HLA`, 82 repeat loci, MANE exon CNVs), and a Bayesian partner/donor offspring-risk model.

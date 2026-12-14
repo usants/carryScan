@@ -19,6 +19,14 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install bcftools (Ubuntu)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y bcftools
+
+      - name: Install bcftools (macOS)
+        if: runner.os == 'macOS'
+        run: brew install bcftools
+
       - name: Unit and property-based tests
         run: python3 tests/run_tests.py --unit
 
